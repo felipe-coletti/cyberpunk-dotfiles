@@ -21,7 +21,8 @@ readonly CONFIG_DIR="$HOME/.config"
 readonly SDDM_THEME_DIR="/usr/share/sddm/themes/cyberpunk"
 
 readonly PKGS=(
-    hyprland kitty thunar yazi hyprpaper libnotify
+    hyprland kitty thunar yazi libnotify
+    xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent
     playerctl brightnessctl wireplumber pipewire
     ttf-jetbrains-mono-nerd ttf-font-awesome git rsync
     papirus-icon-theme noto-fonts-emoji
@@ -93,7 +94,7 @@ backup_existing() {
     section "Backing up existing configs"
 
     local has_backup=false
-    for dir in hypr quickshell kitty yazi hyprpaper colors dotfiles gtk-3.0 neon; do
+    for dir in hypr quickshell kitty yazi colors dotfiles gtk-3.0 neon xdg-desktop-portal; do
         local target="$CONFIG_DIR/$dir"
         if [[ -e "$target" ]]; then
             mkdir -p "$BACKUP_DIR"
@@ -116,7 +117,7 @@ copy_config() {
 
     mkdir -p "$CONFIG_DIR"
 
-    for dir in hypr quickshell kitty yazi hyprpaper colors dotfiles gtk-3.0 neon; do
+    for dir in hypr quickshell kitty yazi colors dotfiles gtk-3.0 neon xdg-desktop-portal; do
         local src="$REPO_DIR/.config/$dir"
         local dst="$CONFIG_DIR/$dir"
 
@@ -315,7 +316,10 @@ post_install() {
         pkill -f "/.config/widgets/[^/]+/main\.py" || true
         pkill -x quickshell || true
         setsid -f quickshell >/dev/null 2>&1
-        ok "Hyprland and Quickshell reloaded."
+        # The portals only read the file chooser choice and the theme
+        # (gtk.css) when they start. The GTK portal draws the save window
+        systemctl --user try-restart xdg-desktop-portal-gtk.service xdg-desktop-portal.service 2>/dev/null || true
+        ok "Hyprland, Quickshell and the portals reloaded."
     fi
 
     ok "Installation complete."
