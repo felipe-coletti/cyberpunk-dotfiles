@@ -23,6 +23,7 @@ readonly SDDM_THEME_DIR="/usr/share/sddm/themes/cyberpunk"
 readonly PKGS=(
     hyprland kitty thunar yazi libnotify
     xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent
+    grim slurp bluez-utils
     playerctl brightnessctl wireplumber pipewire
     ttf-jetbrains-mono-nerd ttf-font-awesome git rsync
     papirus-icon-theme noto-fonts-emoji
