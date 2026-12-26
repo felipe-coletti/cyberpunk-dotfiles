@@ -19,7 +19,7 @@
 ## Installation
 
 ```bash
-git clone <repository-url> ~/.cyberpunk-dotfiles
+git clone https://github.com/felipe-coletti/cyberpunk-dotfiles ~/.cyberpunk-dotfiles
 cd ~/.cyberpunk-dotfiles
 ./install.sh
 ```
