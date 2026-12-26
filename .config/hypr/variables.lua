@@ -2,9 +2,10 @@
 home = os.getenv("HOME")
 
 -- ─── Programs ────────────────────────────────────────────────
-terminal    = "foot"
+terminal    = "kitty"
 fileManager = "thunar"
-menu        = home .. "/.config/wofi/scripts/launcher.sh"
+fileManagerTui = terminal .. " -e yazi"
+menu        = "quickshell ipc call launcher toggle"
 
 -- ─── Environment variables ──────────────────────────────────
 hl.env("XCURSOR_SIZE",    "24")

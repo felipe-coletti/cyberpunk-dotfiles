@@ -401,6 +401,41 @@ dialog scrollbar slider {
     min-width: 4px;
 }
 
+/* ─── Warning bars (infobar) ─────────────────────────────── */
+/* Black with a neon line on the left, like the rest of the theme, instead
+   of the system theme's colors. Errors make the text glow */
+infobar > revealer > box,
+infobar > revealer > box:backdrop {
+    background-color: @bg;
+    background-image: none;
+    border-bottom: 1px solid @border_soft;
+    box-shadow: inset 3px 0 @accent;
+    color: @text;
+}
+
+infobar label,
+infobar label:backdrop {
+    color: @text;
+}
+
+infobar.error label {
+    text-shadow: 0 0 3px @text;
+}
+
+infobar button,
+infobar button:backdrop {
+    background: transparent;
+    border: 1px solid @border;
+    border-radius: 0;
+    box-shadow: none;
+    color: @text;
+}
+
+infobar button:hover {
+    background-color: @bg_hover;
+    text-shadow: 0 0 3px @text;
+}
+
 /* ─── Thunar progress window ──────────────────────────────── */
 /* It has no class of its own, so every GTK window gets the theme's black
    background (other apps keep their widgets, only the background changes) */

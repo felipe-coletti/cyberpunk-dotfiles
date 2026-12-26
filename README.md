@@ -6,12 +6,13 @@
 
 - Arch Linux
 - Hyprland 0.56.2 or newer (the config uses Hyprland's Lua format)
+- [Quickshell](https://quickshell.org), for the bar. It's on the AUR: the installer gets it with `yay` or `paru`; without either, install it yourself first
 
 ## Screenshots
 
-![Desktop with waybar, Thunar and the power menu](assets/screenshots/desktop.png)
+![Desktop with the bar, Thunar, the widgets and the power menu](assets/screenshots/desktop.png)
 
-![The foot terminal and the Neovim colorscheme](assets/screenshots/terminal-neovim.png)
+![The kitty terminal with Neovim and yazi](assets/screenshots/terminal-neovim.png)
 
 ![The SDDM login screen](assets/screenshots/login.png)
 
@@ -29,7 +30,7 @@ It also installs the **SDDM** login screen theme and enables SDDM, replacing any
 
 ## Neon color
 
-The neon is white by default. To change it, press `SUPER + N` or click the palette icon on waybar and pick a color on the color wheel. The **Default** button goes back to white.
+The neon is white by default. To change it, press `SUPER + N` or click the palette icon on the bar and pick a color on the color wheel. The **Default** button goes back to white.
 
 The login screen, the terminal and Neovim follow the chosen color too.
 
@@ -39,11 +40,13 @@ You can also apply a color from the terminal:
 ~/.config/neon/apply.sh 00ffcc
 ```
 
-GTK apps that were already open (like Thunar) only change color after a restart. Open terminals and Neovim windows change right away.
+GTK apps that were already open (like Thunar) only change color after a restart. Open terminals, yazi and Neovim windows change right away.
 
-## Terminal and Neovim
+## Terminal, yazi and Neovim
 
-The [foot](https://codeberg.org/dnkl/foot) terminal uses the neon for the text, the cursor and the selection. The other terminal colors are neon versions of the usual ones, so errors, diffs and file types stay easy to tell apart.
+The [kitty](https://sw.kovidgoyal.net/kitty/) terminal uses the neon for the text, the cursor (which leaves a short trail when it jumps) and the selection. The other terminal colors are neon versions of the usual ones, so errors, diffs and file types stay easy to tell apart.
+
+[yazi](https://yazi-rs.github.io) is the terminal file manager, next to Thunar: press `SUPER + SHIFT + E`, or run `yazi` in the terminal. Folders are in the neon and files are colored by type, with image, video and PDF previews. Its theme only uses the terminal colors, so it follows the neon too.
 
 The `cyberpunk` Neovim colorscheme is monochrome, like the rest of the theme: code is told apart by brightness and style, and color is only used for errors, warnings and diffs. The installer only adds the colorscheme, so your Neovim config is kept. If you don't have one, it creates a minimal config that uses the theme. To use it in your own config:
 
@@ -53,9 +56,9 @@ vim.cmd.colorscheme("cyberpunk")
 
 ## Weather
 
-Waybar shows the weather next to the clock, from [Open-Meteo](https://open-meteo.com) (free, no account or API key). It works out of the box: the location comes from your IP, looked up on [ipinfo.io](https://ipinfo.io), and the units follow your country (°F in the US, °C elsewhere).
+The bar shows the weather next to the clock, from [Open-Meteo](https://open-meteo.com) (free, no account or API key). It works out of the box: the location comes from your IP, looked up on [ipinfo.io](https://ipinfo.io), and the units follow your country (°F in the US, °C elsewhere).
 
-To set the city yourself, for example when you use a VPN, **right click the weather** and type the city. Choose **Automatic** in the same menu to go back to the location of your IP. You can also set it in `~/.config/waybar/weather.conf`:
+To set the city yourself, for example when you use a VPN, **right click the weather** and type the city. Choose **Automatic** in the same menu to go back to the location of your IP. You can also set it in `~/.config/quickshell/weather.conf`:
 
 ```bash
 city="New York"
@@ -64,14 +67,18 @@ units="metric"    # or "imperial" for °F and mph; empty follows your country
 
 Hover over it for details, and click it to refresh the weather and look up the location again. It updates every 15 minutes, and shows the last weather it got while offline. Your IP is sent to ipinfo.io to find the location (unless you set a city), and the coordinates to Open-Meteo to get the forecast.
 
+## Notifications
+
+Notifications pop up in the top right corner, under the bar, and are kept in the notification center until you close them. The bell on the right of the bar rings when one arrives; click it to open the center, with every notification and a button to clear them all. Click a notification to open it (for example, the chat it came from), or right click it to close it.
+
 ## Widgets
 
 Two desktop widgets sit on the right of the screen, under the windows, in the neon color:
 
-- **Now playing:** the cover, title and artist of the song that is playing, with buttons to skip and pause. It works with any player that `playerctl` can control (Spotify, browsers, mpv...).
+- **Now playing:** the cover, title and artist of the song that is playing, with buttons to skip and pause. It works with any player that supports MPRIS (Spotify, browsers, mpv...).
 - **Tasks:** a task list in the style of my [to-do-list](https://github.com/felipe-coletti/to-do-list). Type a task and press Enter to add it, click the square to mark it as done and the × to remove it. Tasks are kept in `~/.local/share/cyberpunk-dotfiles/todo.txt` (one per line, done ones start with `x `), so you can also edit them by hand.
 
-They start with Hyprland. To restart them, run `~/.config/widgets/start.sh`; to turn them off, remove that line from `~/.config/hypr/autostart.lua`.
+They're part of the Quickshell shell and follow the neon color live. To turn one off, remove its line from `~/.config/quickshell/widgets.conf` (or put `#` in front of it): it disappears right away, and your choice is kept on reinstall.
 
 ## Keybindings
 
@@ -79,9 +86,10 @@ They start with Hyprland. To restart them, run `~/.config/widgets/start.sh`; to 
 
 | Keys | Action |
 | --- | --- |
-| `SUPER + Return` | Open the terminal (foot) |
+| `SUPER + Return` | Open the terminal (kitty) |
 | `SUPER + D` | Open the app launcher |
 | `SUPER + E` | Open the file manager (Thunar) |
+| `SUPER + SHIFT + E` | Open the terminal file manager (yazi) |
 | `SUPER + N` | Pick the neon color |
 | `SUPER + Q` | Close the window (with no window open: power menu) |
 | `SUPER + L` | Lock the screen |
@@ -104,7 +112,7 @@ Screenshots are saved to your pictures folder. The media, volume and brightness 
 
 ## Languages
 
-The menus, waybar, the color wheel and the login screen follow the system language. The available languages are the 10 most spoken in the world:
+The menus, the bar, the color wheel and the login screen follow the system language. The available languages are the 10 most spoken in the world:
 
 | Language | Native name | Code |
 | --- | --- | --- |
