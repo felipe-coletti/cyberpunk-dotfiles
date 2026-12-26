@@ -27,7 +27,8 @@ Item {
         id: label
         anchors.centerIn: parent
         text: I18n.format(clock.date, root.showWeekday ? I18n.t.clockAlt : I18n.t.clock)
-        lineHeight: 1.05
+        // Both lines fit in the bar with some room above and below
+        lineHeight: 0.92
     }
 
     MouseArea {

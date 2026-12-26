@@ -6,7 +6,8 @@ Menu {
     name: "power"
     placeholder: I18n.t.search
     menuWidth: 300
-    menuHeight: 236
+    // Room for every action, so the box doesn't change size while searching
+    menuHeight: heightFor(actions.length)
 
     readonly property var actions: [
         { label: I18n.t.shutdown, icon: "󰐥", command: ["systemctl", "poweroff"] },

@@ -6,7 +6,8 @@ import QtQuick
 Menu {
     name: "city"
     placeholder: I18n.t.cityPrompt
-    menuHeight: 152
+    // The typed city and the automatic location
+    menuHeight: heightFor(2)
 
     readonly property string script: Quickshell.env("HOME") + "/.config/quickshell/scripts/weather-city.sh"
 

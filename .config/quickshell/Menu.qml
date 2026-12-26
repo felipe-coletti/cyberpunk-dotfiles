@@ -18,6 +18,15 @@ PanelWindow {
     property int menuWidth: 400
     property int menuHeight: 600
     readonly property alias query: input.text
+    // Height of a list row; heightFor(rows) is the menu's height for that
+    // many rows, for menus with a short fixed list (power, weather city)
+    readonly property int rowHeight: 32
+
+    function heightFor(rows) {
+        return field.anchors.topMargin + field.height + list.anchors.topMargin
+            + rows * rowHeight + Math.max(0, rows - 1) * list.spacing
+            + list.anchors.bottomMargin;
+    }
     property int current: 0
 
     // Room around the box for its glow
@@ -183,7 +192,7 @@ PanelWindow {
                 readonly property bool selected: index === menu.current
 
                 width: list.width
-                height: 32
+                height: menu.rowHeight
 
                 // Selected: a glowing neon box, like the active workspace
                 NeonPanel {
