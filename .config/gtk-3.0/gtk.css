@@ -17,8 +17,10 @@ window.thunar menubar > menuitem {
     color: @text;
 }
 
+/* No Adwaita blue line under the open menu */
 window.thunar menubar > menuitem:hover {
     background-color: @bg_hover;
+    box-shadow: none;
 }
 
 /* Toolbar and path bar */
