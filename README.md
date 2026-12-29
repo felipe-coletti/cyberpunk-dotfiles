@@ -40,7 +40,7 @@ You can also apply a color from the terminal:
 ~/.config/neon/apply.sh 00ffcc
 ```
 
-GTK apps that were already open (like Thunar) only change color after a restart. Open terminals, yazi and Neovim windows change right away.
+Open windows change right away: GTK apps like Thunar, terminals, yazi and Neovim.
 
 ## Terminal, yazi and Neovim
 

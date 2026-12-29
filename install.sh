@@ -309,11 +309,11 @@ post_install() {
         warn "Could not apply the neon color."
     fi
 
-    # GTK theme: on Wayland, apps read gsettings, not settings.ini
+    # GTK settings: on Wayland, apps read gsettings, not settings.ini
     if command -v gsettings &>/dev/null; then
         local iface="org.gnome.desktop.interface"
-        if gsettings set "$iface" gtk-theme    "Adwaita-dark" &&
-           gsettings set "$iface" color-scheme "prefer-dark" &&
+        # (the GTK theme itself is set by apply.sh above)
+        if gsettings set "$iface" color-scheme "prefer-dark" &&
            gsettings set "$iface" icon-theme   "Papirus-Dark" &&
            gsettings set "$iface" font-name    "JetBrainsMono Nerd Font 10"; then
             ok "GTK theme applied."

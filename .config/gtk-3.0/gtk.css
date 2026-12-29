@@ -1,4 +1,6 @@
-@import url("../colors/palette.css");
+/* The colors (@neon, @bg, @text…) come from the Cyberpunk GTK theme, which
+   ~/.config/neon/apply.sh writes. That way open windows change color right
+   away when the neon changes */
 
 /* ─── Thunar ──────────────────────────────────────────────── */
 window.thunar {
