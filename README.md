@@ -108,7 +108,7 @@ They're part of the Quickshell shell and follow the neon color live. To turn one
 | `SUPER + SHIFT + PRINT` | Screenshot of an area |
 | 3-finger horizontal swipe | Switch workspace |
 
-Screenshots are saved to your pictures folder. The media, volume and brightness keys work as usual.
+Screenshots are saved to a screenshots folder inside your pictures folder, named in the system language (`~/Pictures/Screenshots` in English, `~/Imagens/Capturas de tela` in Portuguese). The media, volume and brightness keys work as usual.
 
 ## Languages
 

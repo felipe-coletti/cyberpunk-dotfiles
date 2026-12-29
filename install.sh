@@ -233,6 +233,21 @@ setup_user_dirs() {
 
     rm -f "$localized"
     ok "Home folders set up."
+
+    # Older versions created ~/Pictures/screenshots, which the keybindings
+    # never used. When empty it is removed; with files it becomes the
+    # screenshots folder in the system language (unless that one exists)
+    local shots old
+    shots=$("$REPO_DIR/.config/hypr/screenshot.sh" --folder)
+    for old in "$(dirname "$shots")/screenshots" "$HOME/Pictures/screenshots"; do
+        [[ -d "$old" && "$old" != "$shots" ]] || continue
+        if rmdir "$old" 2>/dev/null; then
+            ok "Removed the empty folder ${old#"$HOME/"}"
+        elif [[ ! -e "$shots" ]]; then
+            mv "$old" "$shots"
+            ok "Renamed: ${old#"$HOME/"} → ${shots#"$HOME/"}"
+        fi
+    done
 }
 
 # ─── 7. Login screen (SDDM) ─────────────────────────────────
